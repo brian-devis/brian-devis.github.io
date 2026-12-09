@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王梦楠 (Brian) — AI 应用开发 &amp; Agent 工程师</title>
+  <meta name="description" content="王梦楠（Brian）技术主页：企业级多分支代码库 RAG Agent、AIJob 分布式 AI 任务调度平台、PR AI Reviewer (Go) 与工程架构全景。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f17'/><path d='M18 44V20h14c6 0 10 3.2 10 8.2 0 3.2-1.8 5.6-4.8 6.8 3.6 1 5.8 3.6 5.8 7.2 0 5.3-4.2 8.8-10.6 8.8H18zm6.4-14.5h6.8c3 0 4.8-1.4 4.8-3.7s-1.8-3.6-4.8-3.6h-6.8v7.3zm0 10.6h7.4c3.2 0 5.2-1.4 5.2-3.9 0-2.4-2-3.9-5.2-3.9h-7.4v7.8z' fill='%2322d3ee'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>brian-devis</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#projects">项目架构</a>
+        <a href="#skills">核心技能</a>
+        <a href="#experience">工作与教育</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+          <span class="theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/brian-devis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="status-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>离职 · 随时到岗 · 西安 · AI 应用开发 / Agent 开发工程师</span>
+        </div>
+        <h1 class="hero-title">
+          王梦楠 <span class="hero-alias">Brian</span>
+        </h1>
+        <p class="hero-subtitle">
+          1 年+ 正式后端研发经验，专注于 <strong>企业级 RAG 混合检索与评测</strong>、<strong>ReAct 工具编排与 SSE 流式服务化</strong>、<strong>Guardrails 稳定性工程</strong>，具备 Java / Python / Go 多语言全链路工程交付能力。
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">探索项目架构</a>
+          <a href="https://github.com/brian-devis" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub 主页 ↗</a>
+          <button type="button" class="btn btn-ghost copy-email-btn" data-email="briandeviswmn@gmail.com">
+            复制邮箱 <span class="mono-inline">briandeviswmn@gmail.com</span>
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-value accent-cyan">54% → 89%+</div>
+            <div class="kpi-label">120 条人工评测集 Top-5 命中率</div>
+            <div class="kpi-sub">跨端排障耗时平均缩短 50%+</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-value accent-emerald">10+ 分支 · 30W+ 行</div>
+            <div class="kpi-label">企业级多分支代码库 RAG Agent</div>
+            <div class="kpi-sub">日活 40+ 研发与实施 · 日均 150+ 问答</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-value">v0.7.4</div>
+            <div class="kpi-label">Go 开源大模型 PR 审查 Action</div>
+            <div class="kpi-sub">68 文件大 PR ~8 分钟全量稳定审查</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-value">Java · Python · Go</div>
+            <div class="kpi-label">工程化服务与 Agent 交付栈</div>
+            <div class="kpi-sub">SSE 流式 · 沙盒隔离 · CI/CD 门禁</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Project Architecture Showcase -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ARCHITECTURE &amp; ENGINEERING</span>
+            <h2 class="section-title">交互式项目架构看板</h2>
+          </div>
+          <p class="section-desc">点击下方卡片切换查看每个项目的系统链路图、关键工程决策与可核查指标。</p>
+        </div>
+
+        <div class="project-tabs" role="tablist" aria-label="项目列表">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-rag-agent" id="tab-rag-agent" data-project="rag-agent" type="button">
+            <span class="tab-tag">企业落地</span>
+            <span class="tab-name">多分支代码库 RAG Agent</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-aijob" id="tab-aijob" data-project="aijob" type="button">
+            <span class="tab-tag">Python · 开源</span>
+            <span class="tab-name">AIJob 任务调度平台</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-pr-reviewer" id="tab-pr-reviewer" data-project="pr-reviewer" type="button">
+            <span class="tab-tag">Go · v0.7.4</span>
+            <span class="tab-name">PR AI Reviewer</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-livestream" id="tab-livestream" data-project="livestream" type="button">
+            <span class="tab-tag">Java · 微服务</span>
+            <span class="tab-name">Livestream 直播平台骨架</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: RAG Agent -->
+        <article class="project-panel active" id="panel-rag-agent" role="tabpanel" aria-labelledby="tab-rag-agent">
+          <div class="panel-header">
+            <div>
+              <div class="panel-meta">
+                <span class="badge badge-cyan">企业内部核心落地</span>
+                <span class="meta-text">核心研发 · 2026.03 - 2026.05</span>
+              </div>
+              <h3>企业级多分支全栈代码库 RAG Agent 助手</h3>
+              <p class="panel-lead">面向医疗 HRP 多客户定制分支并行交付场景，实现“每项目独立分支 AI”，同时服务公司研发与现场实施团队的跨端排障与业务规则核查。</p>
+            </div>
+          </div>
+
+          <div class="diagram-box" aria-label="企业级 RAG Agent 系统架构图">
+            <div class="diagram-title">核心链路：AST 语义索引 → Merge-on-Read 多分支检索 → ReAct 流式编排与 Guardrails</div>
+            <div class="diagram-scroll">
+              <svg viewBox="0 0 960 230" class="arch-svg" role="img" aria-label="RAG Agent 架构图">
+                <defs>
+                  <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
+                  </marker>
+                </defs>
+                <!-- Row 1: Ingestion -->
+                <rect x="16" y="24" width="160" height="68" rx="10" class="svg-node" />
+                <text x="96" y="51" text-anchor="middle" class="svg-title">Git Webhook + JGit</text>
+                <text x="96" y="72" text-anchor="middle" class="svg-sub">局部 Diff 增量触发</text>
+
+                <line x1="176" y1="58" x2="218" y2="58" class="svg-line" marker-end="url(#arrow-cyan)" />
+
+                <rect x="220" y="24" width="190" height="68" rx="10" class="svg-node svg-node-accent" />
+                <text x="315" y="51" text-anchor="middle" class="svg-title">JavaParser AST 切片</text>
+                <text x="315" y="72" text-anchor="middle" class="svg-sub">注入 DTO 摘要 + endpoint_tag</text>
+
+                <line x1="410" y1="58" x2="452" y2="58" class="svg-line" marker-end="url(#arrow-cyan)" />
+
+                <rect x="454" y="24" width="220" height="68" rx="10" class="svg-node" />
+                <text x="564" y="51" text-anchor="middle" class="svg-title">Merge-on-Read 索引</text>
+                <text x="564" y="72" text-anchor="middle" class="svg-sub">主干基线 + 分支增量 + 覆盖屏蔽</text>
+
+                <line x1="674" y1="58" x2="716" y2="58" class="svg-line" marker-end="url(#arrow-cyan)" />
+
+                <rect x="718" y="24" width="226" height="68" rx="10" class="svg-node svg-node-emerald" />
+                <text x="831" y="51" text-anchor="middle" class="svg-title">双路混合召回 + 精排</text>
+                <text x="831" y="72" text-anchor="middle" class="svg-sub">pgvector + BM25 → RRF → BGE</text>
+
+                <!-- Connector Down -->
+                <path d="M 831 92 L 831 120 L 660 120" class="svg-line" fill="none" marker-end="url(#arrow-cyan)" />
+
+                <!-- Row 2: ReAct Runtime -->
+                <rect x="420" y="136" width="240" height="72" rx="10" class="svg-node svg-node-accent" />
+                <text x="540" y="164" text-anchor="middle" class="svg-title">ReAct 状态机 (JSON Schema Tools)</text>
+                <text x="540" y="186" text-anchor="middle" class="svg-sub">混合检索 / 契约反查 / AST 下钻 / 行段读取</text>
+
+                <line x1="420" y1="172" x2="368" y2="172" class="svg-line" marker-end="url(#arrow-cyan)" />
+
+                <rect x="148" y="136" width="218" height="72" rx="10" class="svg-node" />
+                <text x="257" y="164" text-anchor="middle" class="svg-title">SSE 实时推流 + Redis Memory</text>
+                <text x="257" y="186" text-anchor="middle" class="svg-sub">P95 首字 &lt; 2.5s · 完整轮次裁剪</text>
+
+                <line x1="660" y1="172" x2="712" y2="172" class="svg-line" marker-end="url(#arrow-cyan)" />
+
+                <rect x="714" y="136" width="230" height="72" rx="10" class="svg-node svg-node-emerald" />
+                <text x="829" y="164" text-anchor="middle" class="svg-title">Guardrails &amp; 异步 Trace</text>
+                <text x="829" y="186" text-anchor="middle" class="svg-sub">Error 自愈 / 指纹防死循环 / 预算熔断</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-pill"><strong>54% → 89%+</strong><span>120 条人工评测集 Top-5 命中率</span></div>
+            <div class="metric-pill"><strong>90%+</strong><span>[文件路径:行号] 溯源准确率</span></div>
+            <div class="metric-pill"><strong>&lt; 10s</strong><span>单分支增量索引构建</span></div>
+            <div class="metric-pill"><strong>-90%+</strong><span>多分支存储冗余下降</span></div>
+            <div class="metric-pill"><strong>-30%</strong><span>Trace 对比无效 Token 消耗</span></div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <h4>1. ReAct 编排与 SSE 流式服务化</h4>
+              <p>将混合检索、跨端契约反查（<code>endpoint_tag</code>）、AST 调用链下钻与行段读取封装为标准 JSON Schema Tools（平均规划 2–3 轮），支持分片 <code>tool_calls</code> 并行调度与按完整问答轮次裁剪的 Redis Memory。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>2. AST 切片与 Merge-on-Read 多分支索引</h4>
+              <p>基于 JavaParser 做方法级切分并注入 DTO 摘要与 Spring 路由，结合“主干基线 + 分支增量 + 文件覆盖屏蔽”读时合并机制与 JGit 局部 Diff，低成本支撑 10+ 活跃客户分支独立上下文。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>3. 混合检索、离线评测与护栏工程</h4>
+              <p><code>pgvector</code> + BM25 + RRF + BGE-Reranker 串联前后端执行流；落地 Error-as-Observation 异常自愈、参数指纹防死循环、预算降级与全链路异步 Trace 支撑 Badcase 持续回归。</p>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="chip">Java / Spring Boot</span>
+            <span class="chip">ReAct / Tool Calling</span>
+            <span class="chip">JavaParser AST</span>
+            <span class="chip">pgvector + BM25 + RRF</span>
+            <span class="chip">BGE-M3 / Reranker</span>
+            <span class="chip">SSE / Redis</span>
+            <span class="chip">JGit</span>
+          </div>
+        </article>
+
+        <!-- Panel 2: AIJob -->
+        <article class="project-panel" id="panel-aijob" role="tabpanel" aria-labelledby="tab-aijob" hidden>
+          <div class="panel-header">
+            <div>
+              <div class="panel-meta">
+                <span class="badge badge-emerald">个人开源 · Python / FastAPI</span>
+                <span class="meta-text">独立开发 · 2026.11 - 至今</span>
+              </div>
+              <h3>AIJob — 分布式 AI 简历诊断与本地 Agent 任务调度平台</h3>
+              <p class="panel-lead">Linux 服务端中心控制面统筹多协议 AI 能力与事件驱动任务调度，配合 Windows Local Agent 通过 WSS 双向长连接执行本地浏览器与幂等任务。</p>
+            </div>
+            <div class="panel-links">
+              <a class="btn btn-outline btn-sm" href="https://github.com/brian-devis/findjob" target="_blank" rel="noopener noreferrer">查看源码 ↗</a>
+            </div>
+          </div>
+
+          <div class="diagram-box" aria-label="AIJob 分布式架构图">
+            <div class="diagram-title">核心链路：React 管理台 ↔ FastAPI 中心调度面 ↔ WSS 双向信令 ↔ Windows Local Agent</div>
+            <div class="diagram-scroll">
+              <svg viewBox="0 0 960 200" class="arch-svg" role="img" aria-label="AIJob 架构图">
+                <defs>
+                  <marker id="arrow-aijob" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
+                  </marker>
+                </defs>
+                <rect x="20" y="54" width="190" height="88" rx="10" class="svg-node" />
+                <text x="115" y="88" text-anchor="middle" class="svg-title">React + TypeScript SPA</text>
+                <text x="115" y="110" text-anchor="middle" class="svg-sub">简历工作台 / 岗位评分漏斗</text>
+                <text x="115" y="128" text-anchor="middle" class="svg-sub">HttpOnly Cookie + CSRF</text>
+
+                <line x1="210" y1="98" x2="274" y2="98" class="svg-line" marker-end="url(#arrow-aijob)" />
+
+                <rect x="276" y="28" width="290" height="140" rx="10" class="svg-node svg-node-accent" />
+                <text x="421" y="58" text-anchor="middle" class="svg-title">FastAPI 中心控制面 (SQLite WAL)</text>
+                <text x="421" y="84" text-anchor="middle" class="svg-sub">• 多协议 LLM 客户端 (OpenAI SSE / Anthropic)</text>
+                <text x="421" y="106" text-anchor="middle" class="svg-sub">• 事件驱动 TaskScheduler (抢占 / 租约 / 超时)</text>
+                <text x="421" y="128" text-anchor="middle" class="svg-sub">• AES-256-GCM + HKDF 密钥加密 &amp; 审计脱敏</text>
+                <text x="421" y="150" text-anchor="middle" class="svg-sub">• 多阶段 Docker 容器构建与静态托管</text>
+
+                <line x1="566" y1="98" x2="652" y2="98" class="svg-line" marker-end="url(#arrow-aijob)" />
+                <text x="609" y="86" text-anchor="middle" class="svg-sub">WSS /ws/agent</text>
+
+                <rect x="654" y="42" width="286" height="112" rx="10" class="svg-node svg-node-emerald" />
+                <text x="797" y="72" text-anchor="middle" class="svg-title">Windows Local Agent</text>
+                <text x="797" y="96" text-anchor="middle" class="svg-sub">• X-Agent-Id + Bearer 握手 &amp; 指数退避重连</text>
+                <text x="797" y="118" text-anchor="middle" class="svg-sub">• 本地 SQLite WAL task_id 幂等与断线补报</text>
+                <text x="797" y="140" text-anchor="middle" class="svg-sub">• 持久化可见浏览器多平台执行器</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-pill"><strong>47 项+</strong><span>后端与 Agent 自动化测试覆盖</span></div>
+            <div class="metric-pill"><strong>AES-256-GCM</strong><span>HKDF 域隔离加密托管 Key</span></div>
+            <div class="metric-pill"><strong>SQLite WAL</strong><span>双端任务状态幂等去重</span></div>
+            <div class="metric-pill"><strong>人工确认边界</strong><span>不绕过验证码/风控挑战</span></div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <h4>1. Python AI 服务化与简历引擎</h4>
+              <p>基于 FastAPI 构建统一 LLM 流式客户端，落地 Word/PDF/Markdown 简历解析（≤5MB）、多版本管理、AI 结构化诊断打分、定向改写与多平台岗位匹配评估。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>2. 事件驱动调度与 WSS 协议</h4>
+              <p>实现 <code>claim_for_dispatch</code> 原子抢占、<code>dispatched</code> 租约回收、<code>running</code> 超时自动重试与取消广播；断线重连后基于本地已执行表自动补报未送达结果。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>3. 安全与可观测工程</h4>
+              <p>落地 HttpOnly JWT + CSRF 双提交校验、<code>audit_logs</code> 敏感键递归脱敏、CSP 安全响应头，并通过多阶段 Dockerfile 将 React SPA 与 FastAPI 打包为单容器部署。</p>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="chip">Python / FastAPI</span>
+            <span class="chip">SQLAlchemy / SQLite WAL</span>
+            <span class="chip">WebSocket (WSS)</span>
+            <span class="chip">React / TypeScript</span>
+            <span class="chip">AES-256-GCM</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">Docker</span>
+          </div>
+        </article>
+
+        <!-- Panel 3: PR AI Reviewer -->
+        <article class="project-panel" id="panel-pr-reviewer" role="tabpanel" aria-labelledby="tab-pr-reviewer" hidden>
+          <div class="panel-header">
+            <div>
+              <div class="panel-meta">
+                <span class="badge badge-cyan">个人开源 · Go GitHub Action</span>
+                <span class="meta-text">独立开发 · 2026.10 - 至今 · 已发布 v0.7.4</span>
+              </div>
+              <h3>PR AI Reviewer — 大模型自动化代码审查 GitHub Action</h3>
+              <p class="panel-lead">面向慢思考推理模型与大 PR 场景设计的高可靠自动化代码审查工具，支持预编译单二进制分发、Docker 沙盒隔离与分支合入门禁。</p>
+            </div>
+            <div class="panel-links">
+              <a class="btn btn-outline btn-sm" href="https://github.com/brian-devis/pr-reviewer-action" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+              <a class="btn btn-primary btn-sm" href="https://github.com/brian-devis/pr-reviewer-action/releases/tag/v0.7.4" target="_blank" rel="noopener noreferrer">Release v0.7.4 ↗</a>
+            </div>
+          </div>
+
+          <div class="diagram-box" aria-label="PR AI Reviewer 架构图">
+            <div class="diagram-title">核心链路：Diff 过滤分块 → 有界并发 SSE 流式审查 → Prompt Injection 防护 → 独立上下文状态回写</div>
+            <div class="diagram-scroll">
+              <svg viewBox="0 0 960 200" class="arch-svg" role="img" aria-label="PR AI Reviewer 架构图">
+                <defs>
+                  <marker id="arrow-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
+                  </marker>
+                </defs>
+                <rect x="16" y="42" width="195" height="112" rx="10" class="svg-node" />
+                <text x="113" y="74" text-anchor="middle" class="svg-title">Diff 解析与预算分块</text>
+                <text x="113" y="98" text-anchor="middle" class="svg-sub">自动过滤 lockfile / vendor</text>
+                <text x="113" y="120" text-anchor="middle" class="svg-sub">随机边界标签包裹防注入</text>
+
+                <line x1="211" y1="98" x2="255" y2="98" class="svg-line" marker-end="url(#arrow-pr)" />
+
+                <rect x="257" y="34" width="248" height="128" rx="10" class="svg-node svg-node-accent" />
+                <text x="381" y="64" text-anchor="middle" class="svg-title">有界并发 SSE 审查引擎</text>
+                <text x="381" y="88" text-anchor="middle" class="svg-sub">信号量 3 并发 + 按序槽位聚合</text>
+                <text x="381" y="110" text-anchor="middle" class="svg-sub">OpenAI SSE / Anthropic Messages</text>
+                <text x="381" y="132" text-anchor="middle" class="svg-sub">有效 data 帧驱动的空闲超时重试</text>
+
+                <line x1="505" y1="98" x2="549" y2="98" class="svg-line" marker-end="url(#arrow-pr)" />
+
+                <rect x="551" y="42" width="175" height="112" rx="10" class="svg-node" />
+                <text x="638" y="74" text-anchor="middle" class="svg-title">安全清洗与沙盒</text>
+                <text x="638" y="98" text-anchor="middle" class="svg-sub">剥离 @mention / 伪标记</text>
+                <text x="638" y="120" text-anchor="middle" class="svg-sub">Docker 可选工具沙盒</text>
+
+                <line x1="726" y1="98" x2="770" y2="98" class="svg-line" marker-end="url(#arrow-pr)" />
+
+                <rect x="772" y="38" width="172" height="120" rx="10" class="svg-node svg-node-emerald" />
+                <text x="858" y="70" text-anchor="middle" class="svg-title">独立 Context 回写</text>
+                <text x="858" y="94" text-anchor="middle" class="svg-sub">行内评论去重不刷屏</text>
+                <text x="858" y="116" text-anchor="middle" class="svg-sub">总评原地 Upsert</text>
+                <text x="858" y="138" text-anchor="middle" class="svg-sub">ai-review 门禁状态</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-pill"><strong>v0.7.4</strong><span>含 checksums.txt 单二进制 Release</span></div>
+            <div class="metric-pill"><strong>~8 min</strong><span>68 文件大 PR 全量分块审查耗时</span></div>
+            <div class="metric-pill"><strong>20K+ Tokens</strong><span>单批流式输出 4 分钟+ 稳定不中断</span></div>
+            <div class="metric-pill"><strong>Zero-Checkout</strong><span>无需检出代码直接审查</span></div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <h4>1. 有效数据帧驱动的 SSE 空闲超时</h4>
+              <p>针对推理模型吐字前长思考或上游仅发心跳保活导致的假死问题，实现仅在扫描到有效 <code>data:</code> 帧时重置计时器的 <code>idleTimeoutReader</code>，触发超时立即作为可重试错误切换节点。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>2. 分块有界并发与独立汇报预算</h4>
+              <p>通过 <code>maxChunkConcurrency = 3</code> 信号量并行提速同时严格按原始批次顺序聚合；设计 <code>reportingContext</code> 在主预算耗尽时仍可稳妥写回行内评论与门禁状态。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>3. Prompt 注入防护与实战门禁</h4>
+              <p>每次运行随机生成边界标签包裹不可信 Diff 并清洗输出里的 <code>@mention</code> 与伪造标记；已在个人项目作为 <code>main</code> 分支必需门禁拦截多处真实并发与安全缺陷。</p>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="chip">Go</span>
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">SSE Streaming</span>
+            <span class="chip">OpenAI / Anthropic API</span>
+            <span class="chip">Prompt Injection 防护</span>
+            <span class="chip">Docker Sandbox</span>
+          </div>
+        </article>
+
+        <!-- Panel 4: Livestream -->
+        <article class="project-panel" id="panel-livestream" role="tabpanel" aria-labelledby="tab-livestream" hidden>
+          <div class="panel-header">
+            <div>
+              <div class="panel-meta">
+                <span class="badge badge-emerald">Java 后端微服务架构</span>
+                <span class="meta-text">后端开发 · 2024.08 - 2025.06</span>
+              </div>
+              <h3>Livestream — 高性能分布式直播平台后端微服务脚手架</h3>
+              <p class="panel-lead">基于 Spring Boot 3 与 Spring Cloud Alibaba 构建的分层微服务架构，涵盖自研 Starter 组件、ShardingSphere 分库分表及 RocketMQ 缓存延迟双删。</p>
+            </div>
+            <div class="panel-links">
+              <a class="btn btn-outline btn-sm" href="https://github.com/brian-devis/livestream" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+            </div>
+          </div>
+
+          <div class="diagram-box" aria-label="Livestream 微服务架构图">
+            <div class="diagram-title">核心链路：API 网关层 → Dubbo RPC 契约解耦 → 自研 Starter 底座 → 分库分表与缓存延迟双删</div>
+            <div class="diagram-scroll">
+              <svg viewBox="0 0 960 200" class="arch-svg" role="img" aria-label="Livestream 架构图">
+                <defs>
+                  <marker id="arrow-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
+                  </marker>
+                </defs>
+                <rect x="24" y="48" width="180" height="100" rx="10" class="svg-node" />
+                <text x="114" y="84" text-anchor="middle" class="svg-title">livestream-api</text>
+                <text x="114" y="106" text-anchor="middle" class="svg-sub">HTTP 入口 / UserController</text>
+                <text x="114" y="126" text-anchor="middle" class="svg-sub">Dubbo Consumer</text>
+
+                <line x1="204" y1="98" x2="264" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+
+                <rect x="266" y="48" width="190" height="100" rx="10" class="svg-node svg-node-accent" />
+                <text x="361" y="84" text-anchor="middle" class="svg-title">user-interface / Nacos</text>
+                <text x="361" y="106" text-anchor="middle" class="svg-sub">IUserRpc 契约接口层</text>
+                <text x="361" y="126" text-anchor="middle" class="svg-sub">服务注册与配置中心</text>
+
+                <line x1="456" y1="98" x2="516" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+
+                <rect x="518" y="34" width="210" height="128" rx="10" class="svg-node" />
+                <text x="623" y="66" text-anchor="middle" class="svg-title">livestream-user-provider</text>
+                <text x="623" y="90" text-anchor="middle" class="svg-sub">UserRpcImpl / MyBatis-Plus</text>
+                <text x="623" y="112" text-anchor="middle" class="svg-sub">datasource-starter (预热)</text>
+                <text x="623" y="134" text-anchor="middle" class="svg-sub">redis-starter (Key 隔离)</text>
+
+                <line x1="728" y1="98" x2="778" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+
+                <rect x="780" y="42" width="160" height="112" rx="10" class="svg-node svg-node-emerald" />
+                <text x="860" y="74" text-anchor="middle" class="svg-title">数据与一致性层</text>
+                <text x="860" y="98" text-anchor="middle" class="svg-sub">ShardingSphere 分片</text>
+                <text x="860" y="120" text-anchor="middle" class="svg-sub">RocketMQ 延迟双删</text>
+                <text x="860" y="142" text-anchor="middle" class="svg-sub">Redis / MySQL 8</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <h4>1. Spring Boot 3 自定义 Starter 自动装配</h4>
+              <p>沉淀 <code>datasource-starter</code> 实现 ShardingSphere 连接池启动预热降低首包抖动；<code>redis-starter</code> 统一 Jackson 序列化规范并基于 <code>RedisKeyBuilder</code> 实现按业务域隔离与按需条件装配。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>2. 分库分表与异步缓存一致性</h4>
+              <p>集成 ShardingSphere-JDBC 水平分片策略，结合 RocketMQ Producer / Consumer 实现异步缓存延迟双删，兼顾高并发读取性能与缓存最终一致性。</p>
+            </div>
+            <div class="highlight-card">
+              <h4>3. 仓库同步说明</h4>
+              <p>GitHub 已推送微服务骨架、自研 Starter 与用户中心（含分库分表与延迟双删）；其余持续迭代的 Netty IM 与互动业务模块维护在本地开发环境，正逐步整理同步。</p>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="chip">Java 17</span>
+            <span class="chip">Spring Boot 3</span>
+            <span class="chip">Spring Cloud Alibaba</span>
+            <span class="chip">Apache Dubbo</span>
+            <span class="chip">ShardingSphere</span>
+            <span class="chip">RocketMQ</span>
+            <span class="chip">Redis / MySQL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Bento -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TECH STACK</span>
+            <h2 class="section-title">核心技术能力矩阵</h2>
+          </div>
+          <p class="section-desc">每一项技能均对应真实生产项目或可验证开源仓库产出，不堆砌无落地证据的空泛名词。</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-badge badge-cyan">01</span>
+              <h3>AI / Agent 应用开发</h3>
+            </div>
+            <ul class="skill-list">
+              <li><strong>Agent 编排</strong>：ReAct 状态机、Tool Calling / Function Calling、RAG-as-Tool、分片工具调用并行调度</li>
+              <li><strong>RAG 与评测</strong>：JavaParser AST 语义切片、<code>pgvector</code> + BM25 + RRF 混合检索、BGE-M3 / BGE-Reranker、120 条人工评测集回归</li>
+              <li><strong>上下文与稳定性</strong>：多轮 Redis Memory 轮次完整裁剪、Guardrails（Error-as-Observation 自愈 / 指纹死循环拦截 / 预算熔断 / Prompt 注入防护）</li>
+              <li><strong>协议生态</strong>：OpenAI / DeepSeek / Qwen / Anthropic 原生协议接入，了解 LangGraph、Spring AI 与 MCP</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-badge badge-emerald">02</span>
+              <h3>后端服务化与数据层</h3>
+            </div>
+            <ul class="skill-list">
+              <li><strong>主力语言</strong>：Java（Spring Boot、Spring Cloud Alibaba、MyBatis-Plus、JavaParser AST、JGit）、Python（FastAPI、Pydantic、SQLAlchemy）、Go</li>
+              <li><strong>存储与检索</strong>：PostgreSQL（<code>pgvector</code> / 全文索引）、MySQL 8（ShardingSphere 分库分表 / 索引调优）、SQLite WAL</li>
+              <li><strong>缓存与消息</strong>：Redis（分布式锁、会话 Memory 与延迟双删一致性）、RocketMQ / RabbitMQ、WebSocket（WSS 双向信令）</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-badge">03</span>
+              <h3>工程化、安全与交付</h3>
+            </div>
+            <ul class="skill-list">
+              <li><strong>流式与实时通信</strong>：SSE 流式服务端编排、有效数据帧空闲超时检测、客户端断连即时止损</li>
+              <li><strong>应用安全</strong>：AES-256-GCM + HKDF 密钥加密托管、HttpOnly JWT + CSRF 双提交、敏感日志递归脱敏</li>
+              <li><strong>CI/CD 与容器</strong>：Docker 多阶段构建、Docker 隔离沙盒、GitHub Actions 门禁流水线、<code>pytest</code> / <code>go test</code> 自动化测试</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TIMELINE</span>
+            <h2 class="section-title">工作经历与教育背景</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2025.07 - 2026.10</div>
+            <div class="timeline-body">
+              <h3>上海星之湖（西安分公司） · Java 开发工程师（AI Agent 方向）</h3>
+              <p>在 20 人核心研发团队中主导多分支全栈代码库 RAG Agent 从 0 到 1 架构设计与核心链路开发，实现“每项目独立分支 AI”，服务全公司研发与实施团队日常排障与业务核查；同时负责医疗 HRP 物资 UDI 追溯、医保数据批量上传重试及核心 SQL 调优。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024.08 - 2024.10</div>
+            <div class="timeline-body">
+              <h3>陕西利宁通达技术有限公司 · Java 开发实习生</h3>
+              <p>参与「体学通-体育教学系统」考勤模块开发，基于 Spring Boot + MyBatis + JWT 独立交付 20+ RESTful 接口，引入 Redis 缓存与联合索引优化后将统计接口耗时从 <strong>2.3s 降至 0.5s</strong>。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot timeline-dot-edu"></div>
+            <div class="timeline-date">2021.09 - 2025.06</div>
+            <div class="timeline-body">
+              <h3>西安建筑科技大学 · 计算机科学与技术（本科）</h3>
+              <p>竞赛荣誉：蓝桥杯二等奖、全国大学生数学建模二等奖。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">期待与您的团队交流 AI / Agent 工程实践</h2>
+        <p class="footer-sub">工作地点：西安（支持到岗） · 目标岗位：AI 应用开发工程师 / Agent 开发工程师</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-primary copy-email-btn" data-email="briandeviswmn@gmail.com">
+          复制邮箱：briandeviswmn@gmail.com
+        </button>
+        <a href="https://github.com/brian-devis" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Wang Mengnan (brian-devis) · Built with pure HTML/CSS/JS for GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>已复制邮箱地址</div>
+  <script src="app.js"></script>
+</body>
+</html>

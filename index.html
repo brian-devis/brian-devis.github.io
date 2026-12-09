@@ -104,8 +104,8 @@
             <span class="tab-name">PR AI Reviewer</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-livestream" id="tab-livestream" data-project="livestream" type="button">
-            <span class="tab-tag">Java · 微服务</span>
-            <span class="tab-name">Livestream 直播平台骨架</span>
+            <span class="tab-tag">Java · Netty · Dubbo SPI</span>
+            <span class="tab-name">Livestream 高并发直播平台</span>
           </button>
         </div>
 
@@ -389,11 +389,11 @@
           <div class="panel-header">
             <div>
               <div class="panel-meta">
-                <span class="badge badge-emerald">Java 后端微服务架构</span>
+                <span class="badge badge-emerald">Java 高并发分布式架构</span>
                 <span class="meta-text">后端开发 · 2024.08 - 2025.06</span>
               </div>
-              <h3>Livestream — 高性能分布式直播平台后端微服务脚手架</h3>
-              <p class="panel-lead">基于 Spring Boot 3 与 Spring Cloud Alibaba 构建的分层微服务架构，涵盖自研 Starter 组件、ShardingSphere 分库分表及 RocketMQ 缓存延迟双删。</p>
+              <h3>Livestream — 高性能分布式直播平台微服务架构</h3>
+              <p class="panel-lead">基于 Spring Boot 3、Spring Cloud Alibaba、Netty 与 Dubbo 构建的分布式直播平台，涵盖自研长连接 IM、Dubbo SPI 定向路由、号段式分布式 ID 生成器、直播/礼物/虚拟银行微服务与三大自研 Starter 底座。</p>
             </div>
             <div class="panel-links">
               <a class="btn btn-outline btn-sm" href="https://github.com/brian-devis/livestream" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
@@ -401,57 +401,67 @@
           </div>
 
           <div class="diagram-box" aria-label="Livestream 微服务架构图">
-            <div class="diagram-title">核心链路：API 网关层 → Dubbo RPC 契约解耦 → 自研 Starter 底座 → 分库分表与缓存延迟双删</div>
+            <div class="diagram-title">核心链路：Gateway 鉴权限流 → Dubbo SPI 定向路由 → Netty IM / 业务微服务中台 → 号段 ID / 分库分表 / 延迟双删</div>
             <div class="diagram-scroll">
-              <svg viewBox="0 0 960 200" class="arch-svg" role="img" aria-label="Livestream 架构图">
+              <svg viewBox="0 0 960 220" class="arch-svg" role="img" aria-label="Livestream 架构图">
                 <defs>
                   <marker id="arrow-live" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-fill" />
                   </marker>
                 </defs>
-                <rect x="24" y="48" width="180" height="100" rx="10" class="svg-node" />
-                <text x="114" y="84" text-anchor="middle" class="svg-title">livestream-api</text>
-                <text x="114" y="106" text-anchor="middle" class="svg-sub">HTTP 入口 / UserController</text>
-                <text x="114" y="126" text-anchor="middle" class="svg-sub">Dubbo Consumer</text>
+                <rect x="16" y="42" width="180" height="120" rx="10" class="svg-node" />
+                <text x="106" y="74" text-anchor="middle" class="svg-title">Gateway &amp; Web Starter</text>
+                <text x="106" y="98" text-anchor="middle" class="svg-sub">AccountCheckFilter 鉴权</text>
+                <text x="106" y="120" text-anchor="middle" class="svg-sub">@RequestLimit 注解限流</text>
+                <text x="106" y="142" text-anchor="middle" class="svg-sub">RequestContext 上下文透传</text>
 
-                <line x1="204" y1="98" x2="264" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+                <line x1="196" y1="102" x2="244" y2="102" class="svg-line" marker-end="url(#arrow-live)" />
 
-                <rect x="266" y="48" width="190" height="100" rx="10" class="svg-node svg-node-accent" />
-                <text x="361" y="84" text-anchor="middle" class="svg-title">user-interface / Nacos</text>
-                <text x="361" y="106" text-anchor="middle" class="svg-sub">IUserRpc 契约接口层</text>
-                <text x="361" y="126" text-anchor="middle" class="svg-sub">服务注册与配置中心</text>
+                <rect x="246" y="42" width="210" height="120" rx="10" class="svg-node svg-node-accent" />
+                <text x="351" y="74" text-anchor="middle" class="svg-title">Dubbo SPI &amp; Netty IM</text>
+                <text x="351" y="98" text-anchor="middle" class="svg-sub">ImRouterCluster 定向转发</text>
+                <text x="351" y="120" text-anchor="middle" class="svg-sub">TCP/WS 编解码 · 心跳保活</text>
+                <text x="351" y="142" text-anchor="middle" class="svg-sub">推拉模型 + ACK 重试送达</text>
 
-                <line x1="456" y1="98" x2="516" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+                <line x1="456" y1="102" x2="504" y2="102" class="svg-line" marker-end="url(#arrow-live)" />
 
-                <rect x="518" y="34" width="210" height="128" rx="10" class="svg-node" />
-                <text x="623" y="66" text-anchor="middle" class="svg-title">livestream-user-provider</text>
-                <text x="623" y="90" text-anchor="middle" class="svg-sub">UserRpcImpl / MyBatis-Plus</text>
-                <text x="623" y="112" text-anchor="middle" class="svg-sub">datasource-starter (预热)</text>
-                <text x="623" y="134" text-anchor="middle" class="svg-sub">redis-starter (Key 隔离)</text>
+                <rect x="506" y="28" width="225" height="148" rx="10" class="svg-node" />
+                <text x="618" y="58" text-anchor="middle" class="svg-title">微服务中台与基础底座</text>
+                <text x="618" y="82" text-anchor="middle" class="svg-sub">• User / Auth / Living / Gift / Bank</text>
+                <text x="618" y="104" text-anchor="middle" class="svg-sub">• 号段模式分布式唯一 ID 生成器</text>
+                <text x="618" y="126" text-anchor="middle" class="svg-sub">• datasource-starter (连接预热)</text>
+                <text x="618" y="148" text-anchor="middle" class="svg-sub">• redis-starter (业务 Key 隔离)</text>
 
-                <line x1="728" y1="98" x2="778" y2="98" class="svg-line" marker-end="url(#arrow-live)" />
+                <line x1="731" y1="102" x2="774" y2="102" class="svg-line" marker-end="url(#arrow-live)" />
 
-                <rect x="780" y="42" width="160" height="112" rx="10" class="svg-node svg-node-emerald" />
-                <text x="860" y="74" text-anchor="middle" class="svg-title">数据与一致性层</text>
-                <text x="860" y="98" text-anchor="middle" class="svg-sub">ShardingSphere 分片</text>
-                <text x="860" y="120" text-anchor="middle" class="svg-sub">RocketMQ 延迟双删</text>
-                <text x="860" y="142" text-anchor="middle" class="svg-sub">Redis / MySQL 8</text>
+                <rect x="776" y="42" width="168" height="120" rx="10" class="svg-node svg-node-emerald" />
+                <text x="860" y="74" text-anchor="middle" class="svg-title">高并发数据一致性</text>
+                <text x="860" y="98" text-anchor="middle" class="svg-sub">ShardingSphere 分库分表</text>
+                <text x="860" y="120" text-anchor="middle" class="svg-sub">Redis Lua 原子扣减余额</text>
+                <text x="860" y="142" text-anchor="middle" class="svg-sub">MQ 异步削峰 &amp; 延迟双删</text>
               </svg>
             </div>
           </div>
 
+          <div class="metrics-strip">
+            <div class="metric-pill"><strong>1728 QPS / 14ms</strong><span>4C8G JMeter 25 并发压测均值</span></div>
+            <div class="metric-pill"><strong>Dubbo SPI</strong><span>自定义 Cluster 定向路由防消息风暴</span></div>
+            <div class="metric-pill"><strong>号段模式 ID</strong><span>本地预取支撑订单/送礼/注册</span></div>
+            <div class="metric-pill"><strong>~50% 提速</strong><span>MQ + 线程池异步削峰核心链路</span></div>
+          </div>
+
           <div class="highlights-grid">
             <div class="highlight-card">
-              <h4>1. Spring Boot 3 自定义 Starter 自动装配</h4>
-              <p>沉淀 <code>datasource-starter</code> 实现 ShardingSphere 连接池启动预热降低首包抖动；<code>redis-starter</code> 统一 Jackson 序列化规范并基于 <code>RedisKeyBuilder</code> 实现按业务域隔离与按需条件装配。</p>
+              <h4>1. Netty 长连接 IM 与 Dubbo SPI 定向路由</h4>
+              <p>从零搭建支持 TCP / WebSocket 的 Netty IM 服务，基于推拉结合、心跳与 ACK 重试确保在线/离线消息可靠送达；扩展 Dubbo SPI（<code>ImRouterClusterInvoker</code>）按目标 IM 节点精准转发，彻底避免广播风暴。</p>
             </div>
             <div class="highlight-card">
-              <h4>2. 分库分表与异步缓存一致性</h4>
-              <p>集成 ShardingSphere-JDBC 水平分片策略，结合 RocketMQ Producer / Consumer 实现异步缓存延迟双删，兼顾高并发读取性能与缓存最终一致性。</p>
+              <h4>2. 号段分布式 ID 与三大自研 Starter</h4>
+              <p>基于数据库号段与本地顺序/无序双步长预取实现分布式唯一 ID；沉淀 <code>datasource-starter</code>（分片连接预热）、<code>redis-starter</code>（统一序列化与 <code>RedisKeyBuilder</code>）与 <code>web-starter</code>（注解限流与上下文透传）。</p>
             </div>
             <div class="highlight-card">
-              <h4>3. 仓库同步说明</h4>
-              <p>GitHub 已推送微服务骨架、自研 Starter 与用户中心（含分库分表与延迟双删）；其余持续迭代的 Netty IM 与互动业务模块维护在本地开发环境，正逐步整理同步。</p>
+              <h4>3. 高并发削峰与缓存一致性保障</h4>
+              <p>送礼、开播与短信异步化采用 RabbitMQ / RocketMQ + 线程池解耦提速约 50%；余额扣减通过分布式锁 + Redis Lua 保证原子性，结合 ShardingSphere 分片与延迟双删保障主从一致性（GitHub 已同步核心骨架，其余模块在本地整理中）。</p>
             </div>
           </div>
 
@@ -459,10 +469,11 @@
             <span class="chip">Java 17</span>
             <span class="chip">Spring Boot 3</span>
             <span class="chip">Spring Cloud Alibaba</span>
-            <span class="chip">Apache Dubbo</span>
+            <span class="chip">Netty</span>
+            <span class="chip">Dubbo SPI</span>
             <span class="chip">ShardingSphere</span>
-            <span class="chip">RocketMQ</span>
-            <span class="chip">Redis / MySQL</span>
+            <span class="chip">RocketMQ / RabbitMQ</span>
+            <span class="chip">Redis Lua / MySQL</span>
           </div>
         </article>
       </div>
@@ -499,7 +510,7 @@
               <h3>后端服务化与数据层</h3>
             </div>
             <ul class="skill-list">
-              <li><strong>主力语言</strong>：Java（Spring Boot、Spring Cloud Alibaba、MyBatis-Plus、JavaParser AST、JGit）、Python（FastAPI、Pydantic、SQLAlchemy）、Go</li>
+              <li><strong>主力语言</strong>：Java（Spring Boot、Spring Cloud Alibaba、Dubbo SPI、MyBatis-Plus、Netty、JavaParser AST、JGit）、Python（FastAPI、Pydantic、SQLAlchemy）、Go</li>
               <li><strong>存储与检索</strong>：PostgreSQL（<code>pgvector</code> / 全文索引）、MySQL 8（ShardingSphere 分库分表 / 索引调优）、SQLite WAL</li>
               <li><strong>缓存与消息</strong>：Redis（分布式锁、会话 Memory 与延迟双删一致性）、RocketMQ / RabbitMQ、WebSocket（WSS 双向信令）</li>
             </ul>
